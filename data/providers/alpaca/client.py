@@ -54,14 +54,14 @@ class AlpacaClient:
                         logging.error("Max retries reached. Failed to fetch historical bars.")
                         return None  # Max retries reached, return None
                 elif response.status_code in self.NON_RETRYABLE_STATUS_CODES:
-                    logging.error(f" HTTP error occurred: {e}")
+                    logging.error(f"Non-retryable HTTP error occurred: {e}")
                     return None
                 else:
                     logging.error(f"Attempt {i+1}: Unexpected error occurred: {e}")
                     return None  # Unexpected error, return None
             
             except requests.exceptions.RequestException as e:
-                logging.error(f"Attempt {i+1}: Error fetching historical bars: {e}")
+                logging.warning(f"Attempt {i+1}: Error fetching historical bars: {e}")
                 if i < 2:  # Only wait if we are going to retry
                     time.sleep(2)  # Wait for 2 seconds before retrying
                 else:
