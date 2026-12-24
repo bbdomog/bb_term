@@ -1,0 +1,16 @@
+#ENV
+.env   
+*.env
+.env.*
+
+#Python
+__pycache__/
+.venv/
+.venv
+env/
+venv/
+ENV/
+*py[cod]*
+.DS_Store
+
+notes.md
